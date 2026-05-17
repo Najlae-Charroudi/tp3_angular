@@ -1,0 +1,41 @@
+<!-- formulaire-contact.component.html -->
+<div class="form-container">
+  <h3>➕ Ajouter un contact</h3>
+
+  @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
+  }
+
+  <div class="form-group">
+    <label>Nom</label>
+    <input type="text" [(ngModel)]="nouveauContact.nom" placeholder="Nom complet" />
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" [(ngModel)]="nouveauContact.email" placeholder="email@exemple.ma" />
+  </div>
+
+  <div class="form-group">
+    <label>Score (0-20)</label>
+    <input type="number" [(ngModel)]="nouveauContact.score" min="0" max="20" />
+  </div>
+
+  <div class="form-group">
+    <label>Rôle</label>
+    <select [(ngModel)]="nouveauContact.role">
+      <option value="admin">Admin</option>
+      <option value="user">Utilisateur</option>
+      <option value="guest">Visiteur</option>
+    </select>
+  </div>
+
+  <div class="form-group form-check">
+    <label>
+      <input type="checkbox" [(ngModel)]="nouveauContact.actif" />
+      Actif
+    </label>
+  </div>
+
+  <button class="btn-ajouter" (click)="onSubmit()">✅ Ajouter</button>
+</div>

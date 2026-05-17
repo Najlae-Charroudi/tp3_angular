@@ -1,0 +1,124 @@
+/* liste-contacts.component.css */
+
+.liste-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+}
+
+/* ── Classes ngClass ── */
+.contact-actif   { background: #E8F5E9; border-left: 4px solid #4CAF50; }
+.contact-inactif { background: #FFEBEE; border-left: 4px solid #F44336; color: #9E9E9E; }
+.top-score       { font-weight: bold; }
+.premier-item    { border-top: 2px solid #673AB7; }
+
+/* ── Classes score (ngClass expression) ── */
+.score-excellent { color: #1565C0; font-weight: bold; }
+.score-passable  { color: #E65100; }
+.score-echec     { color: #B71C1C; text-decoration: line-through; }
+
+/* ── Classes @HostBinding (highlight.directive) ── */
+.active  { border: 2px solid #4CAF50; border-radius: 4px; }
+.hovered { background: #FFF9C4; }
+
+/* ── Filtres ── */
+.filtres { display: flex; gap: 8px; margin-bottom: 12px; }
+.filtres button {
+  padding: 6px 14px; border: 1px solid #ccc; border-radius: 4px;
+  cursor: pointer; background: #fff;
+}
+.filtres button.actif-btn { background: #1976D2; color: #fff; border-color: #1976D2; }
+
+/* ── Liste ── */
+.contacts-list { list-style: none; padding: 0; }
+.contacts-list li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 14px; margin-bottom: 6px;
+  border-radius: 6px; transition: all 0.2s;
+}
+
+/* ── Badges rôle ── */
+.badge { padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+.badge-admin { background: #FFE0E0; color: #C62828; }
+.badge-user  { background: #E3F2FD; color: #1565C0; }
+.badge-guest { background: #F3E5F5; color: #6A1B9A; }
+
+/* ── État ── */
+.etat { font-size: 13px; }
+
+/* ── Initiales ── */
+.initiales {
+  background: #1976D2; color: #fff;
+  border-radius: 50%; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold; flex-shrink: 0;
+}
+
+/* ── Numéro ── */
+.numero { color: #888; font-size: 13px; min-width: 20px; }
+
+/* ── Mention ── */
+.mention { font-size: 13px; }
+
+/* ── Highlight box ── */
+.highlight-box {
+  font-size: 12px; padding: 2px 8px;
+  border-radius: 4px; transition: all 0.2s;
+}
+
+/* ── Marqueurs ── */
+.marqueur { color: #673AB7; font-size: 11px; }
+
+/* ── Boutons actions ── */
+.actions { margin-left: auto; display: flex; gap: 6px; }
+.btn-toggle {
+  padding: 4px 10px; border: 1px solid #1976D2; border-radius: 4px;
+  cursor: pointer; background: #fff; color: #1976D2; font-size: 12px;
+}
+.btn-suppr {
+  padding: 4px 10px; border: 1px solid #D32F2F; border-radius: 4px;
+  cursor: pointer; background: #fff; color: #D32F2F; font-size: 12px;
+}
+.btn-suppr:hover  { background: #D32F2F; color: #fff; }
+.btn-toggle:hover { background: #1976D2; color: #fff; }
+
+/* ── Empty ── */
+.empty-item { color: #888; font-style: italic; }
+.empty-msg  { color: #F44336; }
+.info-msg   { color: #555; }
+
+/* ── Tableau ── */
+.contacts-table {
+  width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;
+}
+.contacts-table th, .contacts-table td {
+  padding: 8px 12px; border: 1px solid #ddd; text-align: left;
+}
+.contacts-table th { background: #1976D2; color: #fff; }
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+.contact-actif {
+  border-left: 5px solid green;
+}
+
+.contact-inactif {
+  border-left: 5px solid red;
+}
+
+.top-score {
+  font-weight: bold;
+}
+
+p {
+  margin: 4px 0;
+}

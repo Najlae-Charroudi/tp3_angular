@@ -1,0 +1,43 @@
+<!-- stats-contacts.component.html -->
+<div class="stats-container">
+  <h3>📊 Statistiques</h3>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Total</span>
+      <span class="stat-value">{{ totalContacts }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Actifs</span>
+      <span class="stat-value">{{ totalActifs }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Score moyen</span>
+      <!-- ngStyle : couleur selon le score moyen -->
+      <span class="stat-value" [ngStyle]="{
+        'color':       scoreMoyen >= 14 ? '#1B5E20' : '#B71C1C',
+        'font-weight': 'bold',
+        'font-size':   (16 + scoreMoyen / 4) + 'px'
+      }">{{ scoreMoyen }}/20</span>
+    </div>
+  </div>
+
+  <!-- Barre de progression avec ngStyle -->
+  <div class="barre-label">
+    Taux d'activité : {{ tauxActivite }}%
+  </div>
+  <div [ngStyle]="{ 'width': '100%', 'background': '#E0E0E0', 'border-radius': '4px', 'height': '20px' }">
+    <div [ngStyle]="{
+      'width':          tauxActivite + '%',
+      'background-color': couleurBarre,
+      'height':         '20px',
+      'border-radius':  '4px',
+      'transition':     'width 0.5s ease'
+    }"></div>
+  </div>
+
+  <!-- Devise fictive (pipe currency) -->
+  <p class="budget">
+    Budget moyen estimé : {{ scoreMoyen * 100 | currency:'MAD':'symbol':'1.2-2' }}
+  </p>
+</div>

@@ -1,0 +1,121 @@
+<!-- liste-contacts.component.html -->
+<div class="liste-container">
+  <h2>📋 Contacts ({{ contacts.length }})</h2>
+
+  <!-- ── Boutons de filtre ── -->
+  <div class="filtres">
+    <button (click)="filtreActif = null"  [class.actif-btn]="filtreActif === null">
+      Tous ({{ contacts.length }})
+    </button>
+    <button (click)="filtreActif = true"  [class.actif-btn]="filtreActif === true">
+      ✅ Actifs
+    </button>
+    <button (click)="filtreActif = false" [class.actif-btn]="filtreActif === false">
+      ❌ Inactifs
+    </button>
+  </div>
+
+  <!-- ── @if : message selon nombre de contacts ── -->
+  @if (contacts.length > 10) {
+    <p class="info-msg">📈 Carnet bien rempli !</p>
+  } @else if (contacts.length > 0) {
+    <p class="info-msg">📋 {{ contacts.length }} contact(s) enregistré(s)</p>
+  } @else {
+    <p class="info-msg">📋 Le carnet est vide.</p>
+  }
+
+  <!-- ── @if : liste vide après filtre ── -->
+  @if (contactsFiltres.length === 0) {
+    <p class="empty-msg">Aucun contact dans cette catégorie.</p>
+  }
+
+  <!-- ── @for : liste des contacts ── -->
+  <ul class="contacts-list">
+    @for (c of contactsFiltres; track c.email; let i = $index; let first = $first; let last = $last; let pair = $even) {
+      <li
+        [ngClass]="{
+          'contact-actif':   c.actif,
+          'contact-inactif': !c.actif,
+          'top-score':       c.score >= 16,
+          'premier-item':    first
+        }"
+        [appSurvol]="c.role === 'admin' ? '#FFE0E0' : '#E0F0FF'">
+
+        <!-- Numéro de ligne -->
+        <span class="numero">{{ i + 1 }}.</span>
+
+        <!-- Initiales (pipe custom) -->
+        <span class="initiales">{{ c.nom | initiales }}</span>
+
+        <!-- Nom en majuscules (pipe built-in) -->
+        <strong>{{ c.nom | uppercase }}</strong>
+
+        <!-- Email tronqué (pipe slice) -->
+        <em>{{ c.email | slice:0:20 }}</em>
+
+        <!-- @switch : badge rôle -->
+        @switch (c.role) {
+          @case ('admin') { <span class="badge badge-admin">👑 Admin</span> }
+          @case ('user')  { <span class="badge badge-user">👤 Utilisateur</span> }
+          @case ('guest') { <span class="badge badge-guest">🔎 Visiteur</span> }
+          @default        { <span class="badge">❓ Inconnu</span> }
+        }
+
+        <!-- @if : état actif/inactif -->
+        @if (c.actif) {
+          <span class="etat actif">🟢 Actif</span>
+        } @else {
+          <span class="etat inactif">🔴 Inactif</span>
+        }
+
+        <!-- Score + mention (pipes) -->
+        <span [ngClass]="'score-' + (c.score >= 16 ? 'excellent' : c.score >= 10 ? 'passable' : 'echec')">
+          {{ c.score | number:'1.1-1' }}/20
+          ({{ c.score / 20 | percent:'1.0-0' }})
+        </span>
+
+        <!-- Mention (pipe custom) -->
+        <span class="mention">{{ c.score | mention }}</span>
+
+        <!-- Directive @HostBinding -->
+        <div appHighlight [isActive]="c.actif" class="highlight-box">
+          Élément réactif au survol
+        </div>
+
+        <!-- Marqueurs premier / dernier -->
+        @if (first) { <small class="marqueur">(Premier)</small> }
+        @if (last)  { <small class="marqueur">(Dernier)</small> }
+
+        <!-- Boutons actions -->
+        <div class="actions">
+          <button class="btn-toggle" (click)="toggleActif(c.email)">
+            {{ c.actif ? 'Désactiver' : 'Activer' }}
+          </button>
+          <button class="btn-suppr" (click)="supprimer(c.email)">🗑️ Supprimer</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty-item">Aucun résultat pour ce filtre.</li>
+    }
+  </ul>
+
+  <!-- ── Tableau avec lignes alternées ($even) ── -->
+  <h3>Vue tableau</h3>
+  <table class="contacts-table">
+    <thead>
+      <tr>
+        <th>#</th><th>Nom</th><th>Score</th><th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of contacts; track c.email; let pair = $even; let idx = $index) {
+        <tr [style.background]="pair ? '#F5F5F5' : '#FFFFFF'">
+          <td>{{ idx + 1 }}</td>
+          <td>{{ c.nom | titlecase }}</td>
+          <td>{{ c.score }}/20</td>
+          <td>{{ today | date:'dd/MM/yyyy' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
